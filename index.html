@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CropForecast - Agricultural Intelligence</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>🌾 CropForecast</h1>
+                <p>Agricultural Intelligence Platform</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="welcome-section">
+                <h2>Welcome to CropForecast</h2>
+                <p>Get accurate crop yield predictions and agricultural insights for any location in the United States</p>
+            </div>
+
+            <div class="selection-form">
+                <h3>Select Your Location</h3>
+                <form id="locationForm">
+                    <div class="form-group">
+                        <label for="state">State</label>
+                        <select id="state" name="state" required>
+                            <option value="">Select a state</option>
+                            <option value="alabama">Alabama</option>
+                            <option value="alaska">Alaska</option>
+                            <option value="arizona">Arizona</option>
+                            <option value="arkansas">Arkansas</option>
+                            <option value="california">California</option>
+                            <option value="colorado">Colorado</option>
+                            <option value="connecticut">Connecticut</option>
+                            <option value="delaware">Delaware</option>
+                            <option value="florida">Florida</option>
+                            <option value="georgia">Georgia</option>
+                            <option value="hawaii">Hawaii</option>
+                            <option value="idaho">Idaho</option>
+                            <option value="illinois">Illinois</option>
+                            <option value="indiana">Indiana</option>
+                            <option value="iowa">Iowa</option>
+                            <option value="kansas">Kansas</option>
+                            <option value="kentucky">Kentucky</option>
+                            <option value="louisiana">Louisiana</option>
+                            <option value="maine">Maine</option>
+                            <option value="maryland">Maryland</option>
+                            <option value="massachusetts">Massachusetts</option>
+                            <option value="michigan">Michigan</option>
+                            <option value="minnesota">Minnesota</option>
+                            <option value="mississippi">Mississippi</option>
+                            <option value="missouri">Missouri</option>
+                            <option value="montana">Montana</option>
+                            <option value="nebraska">Nebraska</option>
+                            <option value="nevada">Nevada</option>
+                            <option value="new-hampshire">New Hampshire</option>
+                            <option value="new-jersey">New Jersey</option>
+                            <option value="new-mexico">New Mexico</option>
+                            <option value="new-york">New York</option>
+                            <option value="north-carolina">North Carolina</option>
+                            <option value="north-dakota">North Dakota</option>
+                            <option value="ohio">Ohio</option>
+                            <option value="oklahoma">Oklahoma</option>
+                            <option value="oregon">Oregon</option>
+                            <option value="pennsylvania">Pennsylvania</option>
+                            <option value="rhode-island">Rhode Island</option>
+                            <option value="south-carolina">South Carolina</option>
+                            <option value="south-dakota">South Dakota</option>
+                            <option value="tennessee">Tennessee</option>
+                            <option value="texas">Texas</option>
+                            <option value="utah">Utah</option>
+                            <option value="vermont">Vermont</option>
+                            <option value="virginia">Virginia</option>
+                            <option value="washington">Washington</option>
+                            <option value="west-virginia">West Virginia</option>
+                            <option value="wisconsin">Wisconsin</option>
+                            <option value="wyoming">Wyoming</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="county">County</label>
+                        <select id="county" name="county" required>
+                            <option value="">Select a county</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <span>Get Agricultural Insights</span>
+                        <span class="btn-icon">🚀</span>
+                    </button>
+                </form>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2025 CropForecast. Empowering farmers with data-driven insights.</p>
+        </footer>
+    </div>
+
+    <!-- Dashboard Page (Hidden initially) -->
+    <div id="dashboard" class="dashboard hidden">
+        <header class="dashboard-header">
+            <div class="dashboard-logo">
+                <h1>🌾 CropForecast</h1>
+            </div>
+            <div class="location-info">
+                <span id="selectedLocation"></span>
+                <button id="backBtn" class="back-btn">← Back to Selection</button>
+            </div>
+        </header>
+
+        <main class="dashboard-content">
+            <div class="metrics-grid">
+                <div class="metric-card ndvi-card">
+                    <div class="metric-header">
+                        <h3>NDVI</h3>
+                        <span class="metric-icon">🌱</span>
+                    </div>
+                    <div class="metric-value" id="ndviValue">0.72</div>
+                    <div class="metric-status" id="ndviStatus">Healthy Vegetation</div>
+                </div>
+
+                <div class="metric-card rainfall-card">
+                    <div class="metric-header">
+                        <h3>Rainfall</h3>
+                        <span class="metric-icon">🌧️</span>
+                    </div>
+                    <div class="metric-value" id="rainfallValue">850 mm</div>
+                    <div class="metric-status" id="rainfallStatus">Moderate</div>
+                </div>
+
+                <div class="metric-card temperature-card">
+                    <div class="metric-header">
+                        <h3>Temperature</h3>
+                        <span class="metric-icon">🌡️</span>
+                    </div>
+                    <div class="metric-value" id="temperatureValue">24°C</div>
+                    <div class="metric-status" id="temperatureStatus">Optimal</div>
+                </div>
+
+                <div class="metric-card soil-card">
+                    <div class="metric-header">
+                        <h3>Soil Moisture</h3>
+                        <span class="metric-icon">💧</span>
+                    </div>
+                    <div class="metric-value" id="soilMoistureValue">68%</div>
+                    <div class="metric-status" id="soilMoistureStatus">Good</div>
+                </div>
+            </div>
+
+            <div class="crop-selection-section">
+                <h3>Select Crop for Yield Forecast</h3>
+                <div class="crop-buttons">
+                    <button class="crop-btn" data-crop="corn">🌽 Corn</button>
+                    <button class="crop-btn" data-crop="soybean">🫘 Soybean</button>
+                    <button class="crop-btn" data-crop="rice">🌾 Rice</button>
+                    <button class="crop-btn" data-crop="wheat">🌾 Wheat</button>
+                    <button class="crop-btn" data-crop="cotton">🌿 Cotton</button>
+                </div>
+            </div>
+
+            <div id="yieldForecast" class="yield-forecast-section hidden">
+                <div class="forecast-header">
+                    <h3 id="selectedCrop">Corn Yield Forecast</h3>
+                    <div class="forecast-value" id="forecastValue">185 lbs/acre</div>
+                    <div class="forecast-status" id="forecastStatus">Moderate yield predicted</div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="yieldChart" width="800" height="400"></canvas>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -186,7 +186,7 @@ function showYieldForecast(cropType) {
     const forecastValue = document.getElementById('forecastValue');
     const forecastStatus = document.getElementById('forecastStatus');
     
-    // Update crop name
+    // Update crop name in the heading
     const cropNames = {
         corn: 'Corn',
         soybean: 'Soybean', 
@@ -195,15 +195,15 @@ function showYieldForecast(cropType) {
         cotton: 'Cotton'
     };
     
-    selectedCrop.textContent = `${cropNames[cropType]} Yield Forecast`;
+    // Keep the gradient heading but update the crop type info in the forecast value
+    selectedCrop.innerHTML = `<span class="ai-powered">AI powered</span> <span class="yield-text">${cropNames[cropType]} Yield Forecasting</span>`;
     
     // Get historical data and calculate forecast
     const historicalData = historicalYields[cropType];
     const currentYearForecast = Math.floor(historicalData[historicalData.length - 1] * (0.95 + Math.random() * 0.1));
     
-    // Set units based on crop
-    const units = cropType === 'rice' ? 'lbs/acre' : 'bu/acre';
-    forecastValue.textContent = `${currentYearForecast} ${units}`;
+    // All units are lbs/acre
+    forecastValue.textContent = `${currentYearForecast} lbs/acre`;
     
     // Determine forecast status
     const avgYield = historicalData.reduce((sum, yield) => sum + yield, 0) / historicalData.length;
@@ -247,7 +247,7 @@ function drawYieldChart(cropType, forecast) {
     const allData = [...historicalData, forecast];
     
     // Chart dimensions
-    const chartPadding = 60;
+    const chartPadding = 80;
     const chartWidth = canvas.width - (chartPadding * 2);
     const chartHeight = canvas.height - (chartPadding * 2);
     
@@ -261,8 +261,8 @@ function drawYieldChart(cropType, forecast) {
     ctx.lineWidth = 2;
     ctx.font = '12px Inter';
     
-    // Draw bars
-    const barWidth = chartWidth / allData.length * 0.7;
+    // Draw bars with improved design
+    const barWidth = Math.max(chartWidth / allData.length * 0.8, 15);
     const barSpacing = chartWidth / allData.length;
     
     allData.forEach((value, index) => {
@@ -270,49 +270,89 @@ function drawYieldChart(cropType, forecast) {
         const x = chartPadding + (index * barSpacing) + (barSpacing - barWidth) / 2;
         const y = chartPadding + chartHeight - barHeight;
         
-        // Different color for forecast year
+        // Create gradient for bars
+        const gradient = ctx.createLinearGradient(0, y, 0, y + barHeight);
+        
         if (index === allData.length - 1) {
-            ctx.fillStyle = '#fbbf24';
+            // Forecast bar - yellow gradient
+            gradient.addColorStop(0, '#fbbf24');
+            gradient.addColorStop(1, '#f59e0b');
         } else {
-            ctx.fillStyle = '#4ade80';
+            // Historical bars - green gradient
+            gradient.addColorStop(0, '#4ade80');
+            gradient.addColorStop(1, '#22c55e');
         }
         
+        ctx.fillStyle = gradient;
         ctx.fillRect(x, y, barWidth, barHeight);
         
-        // Draw year labels
+        // Add subtle border
+        ctx.strokeStyle = index === allData.length - 1 ? '#d97706' : '#16a34a';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x, y, barWidth, barHeight);
+        
+        // Draw year labels with better spacing
         ctx.fillStyle = '#cbd5e1';
         ctx.textAlign = 'center';
+        ctx.font = '11px Inter';
         const year = years[index];
-        if (index % 3 === 0 || index === allData.length - 1) {
-            ctx.fillText(year, x + barWidth / 2, canvas.height - 10);
+        if (index % 2 === 0 || index === allData.length - 1) {
+            ctx.fillText(year, x + barWidth / 2, canvas.height - 15);
         }
         
-        // Draw value labels on top of bars
+        // Draw value labels on top of bars with better visibility
         ctx.fillStyle = '#f8fafc';
-        ctx.fillText(Math.round(value), x + barWidth / 2, y - 5);
+        ctx.font = 'bold 10px Inter';
+        if (barHeight > 20) { // Only show if bar is tall enough
+            ctx.fillText(Math.round(value), x + barWidth / 2, y - 8);
+        }
     });
     
-    // Draw Y-axis labels
-    ctx.fillStyle = '#cbd5e1';
+    // Draw Y-axis labels and grid lines
+    ctx.fillStyle = '#475569';
     ctx.textAlign = 'right';
+    ctx.font = '11px Inter';
     for (let i = 0; i <= 5; i++) {
         const value = minValue + (maxValue - minValue) * (i / 5);
         const y = chartPadding + chartHeight - (i / 5) * chartHeight;
-        ctx.fillText(Math.round(value), chartPadding - 10, y);
+        
+        // Draw grid line
+        ctx.strokeStyle = '#374151';
+        ctx.lineWidth = 0.5;
+        ctx.beginPath();
+        ctx.moveTo(chartPadding, y);
+        ctx.lineTo(chartPadding + chartWidth, y);
+        ctx.stroke();
+        
+        // Draw Y-axis label
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillText(Math.round(value), chartPadding - 15, y + 4);
     }
     
     // Draw title
     ctx.fillStyle = '#f8fafc';
     ctx.font = 'bold 16px Inter';
     ctx.textAlign = 'center';
-    const units = cropType === 'rice' ? 'lbs/acre' : 'bu/acre';
-    ctx.fillText(`Historical Yield Trends (${units})`, canvas.width / 2, 30);
+    ctx.fillText('Historical Yield Trends (lbs/acre)', canvas.width / 2, 30);
     
     // Draw "Forecasted" label for 2025
     ctx.fillStyle = '#fbbf24';
-    ctx.font = '12px Inter';
+    ctx.font = 'bold 12px Inter';
+    ctx.textAlign = 'center';
     const forecastX = chartPadding + ((allData.length - 1) * barSpacing) + (barSpacing - barWidth) / 2 + barWidth / 2;
-    ctx.fillText('Forecasted', forecastX, chartPadding + chartHeight + 35);
+    ctx.fillText('Forecasted', forecastX, canvas.height - 30);
+    
+    // Draw axes
+    ctx.strokeStyle = '#4b5563';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    // Y-axis
+    ctx.moveTo(chartPadding, chartPadding);
+    ctx.lineTo(chartPadding, chartPadding + chartHeight);
+    // X-axis
+    ctx.moveTo(chartPadding, chartPadding + chartHeight);
+    ctx.lineTo(chartPadding + chartWidth, chartPadding + chartHeight);
+    ctx.stroke();
 }
 
 // Initialize county dropdown on page load

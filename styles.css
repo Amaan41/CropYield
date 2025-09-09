@@ -9,7 +9,7 @@
     /* Dark Agricultural Theme Colors */
     --primary-bg: #0a0e0a;
     --secondary-bg: #1a1f1a;
-    --tertiary-bg: #2a2f2a;
+    --tertiary-bg: #2a2a2a;
     --accent-green: #4ade80;
     --accent-yellow: #fbbf24;
     --accent-orange: #fb923c;
@@ -383,8 +383,20 @@ body {
 
 .forecast-header h3 {
     font-size: 1.8rem;
-    color: var(--text-primary);
     margin-bottom: 1rem;
+}
+
+.forecast-header h3 .ai-powered {
+    background: linear-gradient(135deg, var(--accent-green) 0%, var(--accent-yellow) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+.forecast-header h3 .yield-text {
+    color: var(--text-primary);
+    font-weight: 600;
 }
 
 .forecast-value {
@@ -405,9 +417,10 @@ body {
 
 .chart-container {
     background: var(--secondary-bg);
-    border-radius: 8px;
-    padding: 1rem;
+    border-radius: 12px;
+    padding: 2rem;
     border: 1px solid var(--border-color);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 /* Responsive Design */
